@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BloodTrack — Connexion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:        #C8271A;
+      --red-dark:   #A01F14;
+      --red-light:  #F5E9E8;
+      --red-glow:   rgba(200,39,26,0.18);
+      --bg:         #FAF4F3;
+      --card:       #FFFFFF;
+      --text:       #1A0A09;
+      --muted:      #9E7B78;
+      --border:     #EDD9D7;
+      --input-bg:   #FDF6F5;
+      --shadow:     0 24px 60px rgba(180,60,40,0.10), 0 4px 16px rgba(0,0,0,0.04);
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative blobs */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::before {
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(200,39,26,0.12), transparent 70%);
+      top: -100px; right: -100px;
+    }
+    body::after {
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(200,39,26,0.08), transparent 70%);
+      bottom: -80px; left: -80px;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      background: var(--card);
+      border-radius: 28px;
+      padding: 40px 36px 32px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      animation: rise 0.6s cubic-bezier(.22,.68,0,1.2) both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(28px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Brand */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .brand-icon {
+      width: 52px; height: 52px;
+      background: var(--red);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 18px var(--red-glow);
+      flex-shrink: 0;
+    }
+    .brand-icon svg { width: 26px; height: 26px; fill: #fff; }
+    .brand-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--text);
+      letter-spacing: -0.3px;
+      line-height: 1;
+    }
+    .brand-text span {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* Heading */
+    .heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      color: var(--text);
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+    .heading p {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 28px;
+    }
+
+    /* Form */
+    .field { margin-bottom: 18px; }
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-wrap .icon {
+      position: absolute;
+      left: 14px;
+      color: var(--muted);
+      display: flex;
+      transition: color 0.2s;
+    }
+    .input-wrap .icon svg { width: 17px; height: 17px; }
+
+    .input-wrap input {
+      width: 100%;
+      padding: 13px 14px 13px 44px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input-wrap input::placeholder { color: #BFA8A6; }
+    .input-wrap input:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px var(--red-glow);
+    }
+    .input-wrap input:focus + .icon,
+    .input-wrap:focus-within .icon { color: var(--red); }
+
+    /* Toggle password */
+    .toggle-pw {
+      position: absolute;
+      right: 14px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      display: flex;
+      padding: 0;
+      transition: color 0.2s;
+    }
+    .toggle-pw:hover { color: var(--red); }
+    .toggle-pw svg { width: 18px; height: 18px; }
+
+    /* Tabs for identifier type */
+    .id-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .id-tab {
+      flex: 1;
+      padding: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .id-tab.active {
+      background: var(--red-light);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    /* Row */
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      margin-top: 4px;
+    }
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .remember input[type="checkbox"] { display: none; }
+    .checkbox-box {
+      width: 17px; height: 17px;
+      border: 1.5px solid var(--border);
+      border-radius: 5px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .remember input:checked ~ .checkbox-box {
+      background: var(--red);
+      border-color: var(--red);
+    }
+    .checkbox-box svg { display: none; width: 10px; height: 10px; fill: #fff; }
+    .remember input:checked ~ .checkbox-box svg { display: block; }
+    .remember-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 400;
+      user-select: none;
+    }
+    .forgot {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--red);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .forgot:hover { opacity: 0.7; }
+
+    /* Button */
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 24px var(--red-glow);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      letter-spacing: 0.3px;
+    }
+    .btn-submit:hover {
+      background: var(--red-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(200,39,26,0.28);
+    }
+    .btn-submit:active { transform: translateY(0); }
+    .btn-submit .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      transform: scale(0);
+      animation: ripple 0.5s linear;
+      pointer-events: none;
+    }
+    @keyframes ripple {
+      to { transform: scale(4); opacity: 0; }
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .divider span {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Register link */
+    .register {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .register a {
+      color: var(--red);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .register a:hover { text-decoration: underline; }
+
+    /* Footer */
+    .secure {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+    .secure svg { width: 13px; height: 13px; fill: var(--red); flex-shrink: 0; }
+
+    /* Error */
+    .error-msg {
+      font-size: 11.5px;
+      color: var(--red);
+      margin-top: 5px;
+      display: none;
+      animation: fadeIn 0.2s;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; } }
+    .field.has-error .input-wrap input { border-color: var(--red); }
+    .field.has-error .error-msg { display: block; }
+
+    /* Success toast */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1A0A09;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s;
+      z-index: 999;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Brand -->
+  <div class="brand">
+    <div class="brand-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C12 2 5 10.5 5 15a7 7 0 0014 0C19 10.5 12 2 12 2z"/></svg>
+    </div>
+    <div class="brand-text">
+      <h1>BloodTrack</h1>
+      <span>Suivi des dons &amp; stocks</span>
+    </div>
+  </div>
+
+  <!-- Heading -->
+  <div class="heading">
+    <h2>Bienvenue</h2>
+    <p>Connectez-vous à votre espace de gestion.</p>
+  </div>
+
+  <!-- Form -->
+  <div id="loginForm">
+
+    <!-- Identifier field -->
+    <div class="field" id="identifierField">
+      <label for="identifier">Identifiant</label>
+
+      <!-- Tabs -->
+      <div class="id-tabs">
+        <button type="button" class="id-tab active" data-type="email">✉ Adresse e-mail</button>
+        <button type="button" class="id-tab" data-type="phone">📱 Téléphone</button>
+      </div>
+
+      <div class="input-wrap">
+        <span class="icon" id="idIcon">
+          <!-- email icon by default -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        </span>
+        <input type="email" id="identifier" placeholder="exemple@bloodtrack.dz" autocomplete="username"/>
+        <div class="error-msg" id="identifierError">Veuillez entrer un identifiant valide.</div>
+      </div>
+    </div>
+
+    <!-- Password field -->
+    <div class="field" id="passwordField">
+      <label for="password">Mot de passe</label>
+      <div class="input-wrap">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        </span>
+        <input type="password" id="password" placeholder="••••••••" autocomplete="current-password"/>
+        <button type="button" class="toggle-pw" id="togglePw" aria-label="Afficher le mot de passe">
+          <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12S5 5 12 5s11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <div class="error-msg" id="passwordError">Le mot de passe est requis.</div>
+    </div>
+
+    <!-- Remember + forgot -->
+    <div class="row">
+      <label class="remember">
+        <input type="checkbox" id="remember"/>
+        <span class="checkbox-box">
+          <svg viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        </span>
+        <span class="remember-label">Se souvenir de moi</span>
+      </label>
+      <a href="#" class="forgot">Mot de passe oublié ?</a>
+    </div>
+
+    <!-- Submit -->
+    <button class="btn-submit" id="submitBtn" onclick="handleLogin(event)">
+      Se connecter
+    </button>
+
+    <div class="divider"><span>ou</span></div>
+
+    <div class="register">
+      Pas encore de compte ? <a href="#">Créer un compte</a>
+    </div>
+
+    <div class="secure">
+      <svg viewBox="0 0 24 24"><path d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11.5C16.5 22.15 20 17.25 20 12V6L12 2z"/></svg>
+      Connexion sécurisée — données médicales protégées
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">✓ Connexion en cours…</div>
+
+<script>
+  /* ─── Tab switching ─── */
+  const tabs = document.querySelectorAll('.id-tab');
+  const idInput = document.getElementById('identifier');
+  const idIcon  = document.getElementById('idIcon');
+
+  const icons = {
+    email: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>,
+    phone: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.7A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+  };
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const type = tab.dataset.type;
+
+      if (type === 'email') {
+        idInput.type = 'email';
+        idInput.placeholder = 'exemple@bloodtrack.dz';
+        idInput.inputMode = 'email';
+      } else {
+        idInput.type = 'tel';
+        idInput.placeholder = '+213 6xx xxx xxx';
+        idInput.inputMode = 'tel';
+      }
+      idIcon.innerHTML = icons[type];
+      idInput.value = '';
+      idInput.focus();
+      clearError('identifierField');
+    });
+  });
+
+  /* ─── Password toggle ─── */
+  const pwInput  = document.getElementById('password');
+  const togglePw = document.getElementById('togglePw');
+  const eyeIcon  = document.getElementById('eyeIcon');
+
+  const eyeOpen   = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12S5 5 12 5s11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>;
+  const eyeClosed = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07A3 3 0 019.88 9.88M3 3l18 18"/></svg>;
+
+  togglePw.addEventListener('click', () => {
+    const show = pwInput.type === 'password';
+    pwInput.type = show ? 'text' : 'password';
+    eyeIcon.outerHTML; // no-op kept for clarity
+    togglePw.innerHTML = show ? eyeClosed : eyeOpen;
+  });
+
+  /* ─── Ripple ─── */
+  document.getElementById('submitBtn').addEventListener('mousedown', function(e) {
+    const r = document.createElement('span');
+    r.classList.add('ripple');
+    const rect = this.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    r.style.cssText = width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px;
+    this.appendChild(r);
+    setTimeout(() => r.remove(), 600);
+  });
+
+  /* ─── Validation helpers ─── */
+  function showError(fieldId, msg) {
+    const field = document.getElementById(fieldId);
+    field.classList.add('has-error');
+    const errEl = field.querySelector('.error-msg');
+    if (errEl && msg) errEl.textContent = msg;
+  }
+  function clearError(fieldId) {
+    document.getElementById(fieldId)?.classList.remove('has-error');
+  }
+
+  /* ─── Login handler ─── */
+  function handleLogin(e) {
+    e.preventDefault();
+    let valid = true;
+    clearError('identifierField');
+    clearError('passwordField');
+
+    const id  = idInput.value.trim();
+    const pw  = pwInput.value;
+    const activeTab = document.querySelector('.id-tab.active').dataset.type;
+
+    if (!id) {
+      showError('identifierField', activeTab === 'email'
+        ? 'Veuillez entrer votre adresse e-mail.'
+        : 'Veuillez entrer votre numéro de téléphone.');
+      valid = false;
+    } else if (activeTab === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(id)) {
+      showError('identifierField', 'Adresse e-mail invalide.');
+      valid = false;
+    } else if (activeTab === 'phone' && !/^[\+\d\s\-\(\)]{7,}$/.test(id)) {
+      showError('identifierField', 'Numéro de téléphone invalide.');
+      valid = false;
+    }
+
+    if (!pw) {
+      showError('passwordField', 'Le mot de passe est requis.');
+      valid = false;
+    }
+
+    if (valid) {
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+  }
+</script>
+</body>
+</html>
